@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ur">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Papa Ka Rasta</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#fffaf2; --ink:#1d1d1d; --muted:#5b5b5b; --go:#1a8f3c; --go-dark:#12702e; --alt:#1f5fbf; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font-family: system-ui, -apple-system, sans-serif;
+         min-height:100vh; display:flex; align-items:center; justify-content:center; }
+  .wrap { width:100%; max-width:460px; padding:24px 16px; text-align:center; }
+  .ur { font-family:"Noto Nastaliq Urdu", serif; direction:rtl; line-height:2; }
+  .en { font-size:17px; color:var(--muted); margin-top:2px; }
+  h1 { font-size:30px; margin:0; }
+  .dest { font-size:24px; font-weight:700; margin:14px 0 0; }
+  .sub { margin:0 0 22px; }
+  .btn { display:block; width:100%; padding:16px; border-radius:18px;
+         text-decoration:none; color:#fff; background:var(--go);
+         box-shadow:0 6px 0 var(--go-dark); margin-bottom:18px; }
+  .btn:active { transform:translateY(4px); box-shadow:0 2px 0 var(--go-dark); }
+  .btn .ur { font-size:28px; font-weight:700; }
+  .btn .en { color:#eafbe9; font-size:20px; font-weight:700; }
+  .btn.alt { background:var(--alt); box-shadow:0 6px 0 #164a95; }
+  .btn.alt .ur { font-size:22px; }
+  .btn.alt .en { color:#e6eeff; font-size:18px; }
+  .note { font-size:18px; background:#fff; border:2px solid #f0dcb8;
+          border-radius:14px; padding:14px 16px; margin-top:10px; }
+  .note .ur { text-align:right; font-size:19px; }
+  .note .en { text-align:left; font-size:17px; color:var(--ink); line-height:1.6;
+              border-top:1px dashed #e6d3ad; padding-top:10px; margin-top:8px; }
+  .status { min-height:30px; margin-bottom:12px; font-size:17px; color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 class="ur">🙏 پاپا، السلام علیکم</h1>
+  <div class="en">Papa, namaste 🙏</div>
+
+  <div class="dest ur">📍 مہادیو ریسٹورنٹ، کایا</div>
+  <div class="en sub">Mahadev Restaurant, Kaya — Udaipur (Ahmedabad Road)</div>
+
+  <div class="status" id="status">
+    <div class="ur">گوگل میپ کھل رہا ہے…</div>
+    <div>Google Maps khul raha hai…</div>
+  </div>
+
+  <a class="btn" id="goBtn" href="#">
+    <div class="ur">🚗 راستہ شروع کریں</div>
+    <div class="en">Rasta shuru karein</div>
+  </a>
+  <a class="btn alt" id="viewBtn" href="#" target="_blank" rel="noopener">
+    <div class="ur">🗺️ جگہ نقشے پر دیکھیں</div>
+    <div class="en">Jagah map pe dekhein</div>
+  </a>
+
+  <div class="note">
+    <div class="ur">
+      <b>بس اتنا کرنا ہے:</b><br>
+      ١۔ اوپر ہرا بٹن دبائیں۔<br>
+      ٢۔ فون پوچھے "لوکیشن دیں؟" تو <b>Allow</b> دبائیں۔<br>
+      ٣۔ گوگل میپ میں <b>Start</b> دبائیں، پھر آواز سے راستہ بتایا جائے گا۔
+    </div>
+    <div class="en">
+      <b>Bas itna karna hai:</b><br>
+      1️⃣ Upar hara button dabayein.<br>
+      2️⃣ Phone poochhe "location dein?" to <b>Allow</b> dabayein.<br>
+      3️⃣ Google Maps mein <b>Start</b> dabayein, phir awaaz se rasta bataya jayega.
+    </div>
+  </div>
+</div>
+
+<script>
+  // ↓↓↓ Jagah badalni ho to sirf ye line badlo ↓↓↓
+  var DESTINATION = "Mahadev Restaurant, Kaya, NH 48, Udaipur, Rajasthan";
+
+  var q = encodeURIComponent(DESTINATION);
+  // origin nahi diya, isliye Google Maps phone ki abhi ki location se route banayega
+  var navUrl  = "https://www.google.com/maps/dir/?api=1&destination=" + q + "&travelmode=driving&dir_action=navigate";
+  var viewUrl = "https://www.google.com/maps/search/?api=1&query=" + q;
+
+  document.getElementById("goBtn").href = navUrl;
+  document.getElementById("viewBtn").href = viewUrl;
+
+  // Page khulte hi apne aap Maps kholne ki koshish (kuch phone rok dete hain, tab button kaam aayega)
+  setTimeout(function () {
+    try { window.location.href = navUrl; } catch (e) {}
+    setTimeout(function () {
+      document.getElementById("status").innerHTML =
+        '<div class="ur">اگر میپ نہیں کھلا تو ہرا بٹن دبائیں 👇</div>' +
+        '<div>Agar Maps nahi khula, to hara button dabayein 👇</div>';
+    }, 2000);
+  }, 1200);
+</script>
+</body>
+</html>
